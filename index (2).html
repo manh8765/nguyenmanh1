@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Thi Cuối Học Kỳ I - GDKT&PL Lớp 11</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --secondary: #0ea5e9;
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --success-bg: #dcfce7;
+      --success-border: #22c55e;
+      --success-text: #15803d;
+      --error-bg: #fee2e2;
+      --error-border: #ef4444;
+      --error-text: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      margin: 0;
+      padding: 20px 15px 60px;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Trang mở đầu nổi bật */
+    .hero-wrapper {
+      max-width: 720px;
+      margin: 40px auto;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 40px 35px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #e0e7ff, #dbeafe);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .hero-wrapper h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      background: linear-gradient(90deg, #1e1b4b, #4f46e5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 18px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stat-card span {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .settings-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: #f1f5f9;
+      padding: 16px;
+      border-radius: 16px;
+      margin-bottom: 28px;
+    }
+
+    .settings-row label {
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .settings-row input[type="number"] {
+      width: 65px;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      text-align: center;
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #fff;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px -5px rgba(79, 70, 229, 0.65);
+    }
+
+    /* Bố cục làm bài 2 cột hiện đại */
+    .exam-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .main-column {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .sidebar-column {
+      position: sticky;
+      top: 20px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .timer-box {
+      background: linear-gradient(135deg, #fef2f2, #fee2e2);
+      border: 1px solid #fecaca;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .timer-box span {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #991b1b;
+    }
+
+    #timer {
+      font-size: 26px;
+      font-weight: 800;
+      color: #dc2626;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-info {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.3s ease;
+    }
+
+    .nav-grid-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin: 12px 0 8px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 20px;
+    }
+
+    .nav-btn {
+      aspect-ratio: 1;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s;
+    }
+
+    .nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .nav-btn.answered { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-btn.nav-correct { background: var(--success-border); color: #fff; border-color: var(--success-border); }
+    .nav-btn.nav-wrong { background: var(--error-border); color: #fff; border-color: var(--error-border); }
+
+    .section-banner {
+      background: linear-gradient(90deg, #eef2ff, #f0f9ff);
+      border-left: 5px solid var(--primary);
+      padding: 14px 20px;
+      border-radius: 12px;
+      margin: 10px 0 24px;
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #1e1b4b;
+    }
+
+    .question-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      scroll-margin-top: 24px;
+      transition: box-shadow 0.2s;
+    }
+
+    .question-card:hover {
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .q-header {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+
+    .q-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 15.5px;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #f8fafc;
+    }
+
+    .option-item:hover {
+      background: #eef2ff;
+      border-color: #a5b4fc;
+    }
+
+    .option-item input[type="radio"] {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .tf-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .tf-table th, .tf-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tf-table tr:last-child td { border-bottom: none; }
+    .tf-table th { background: #f1f5f9; font-size: 13px; text-transform: uppercase; color: var(--text-muted); }
+    .tf-table td.center { text-align: center; width: 70px; }
+    .tf-table input[type="radio"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+
+    .correct {
+      background: var(--success-bg) !important;
+      border-color: var(--success-border) !important;
+      color: var(--success-text) !important;
+      font-weight: 600;
+    }
+
+    .wrong {
+      background: var(--error-bg) !important;
+      border-color: var(--error-border) !important;
+      color: var(--error-text) !important;
+    }
+
+    .result-banner {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      color: #fff;
+      padding: 28px;
+      border-radius: 20px;
+      margin-bottom: 25px;
+      display: none;
+      text-align: center;
+    }
+
+    .score-circle {
+      font-size: 42px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin: 8px 0;
+    }
+
+    @media (max-width: 900px) {
+      .exam-layout { grid-template-columns: 1fr; }
+      .sidebar-column { position: static; order: -1; }
+      .nav-grid { max-height: 130px; grid-template-columns: repeat(8, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero-wrapper" id="start-box">
+  <span class="badge">Hệ Thống Luyện Thi Trực Tuyến</span>
+  <h1>ĐỀ CƯƠNG ÔN THI CUỐI HỌC KỲ I</h1>
+  <div class="hero-subtitle">MÔN GIÁO DỤC KINH TẾ VÀ PHÁP LUẬT – LỚP 11</div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <strong>81 Câu Hỏi</strong>
+      <span>Phần I: Trắc nghiệm nhiều lựa chọn</span>
+    </div>
+    <div class="stat-card">
+      <strong>7 Câu (28 Ý)</strong>
+      <span>Phần II: Trắc nghiệm Đúng – Sai</span>
+    </div>
+  </div>
+
+  <div class="settings-row">
+    <label>⏱ Thời gian (phút): <input type="number" id="minutes" value="45" min="1" max="180"></label>
+    <label><input type="checkbox" id="shuffle-q"> 🔀 Trộn ngẫu nhiên thứ tự câu hỏi</label>
+  </div>
+
+  <button class="btn-primary" onclick="startQuiz()">Bắt Đầu Làm Bài Ngay &rarr;</button>
+</div>
+
+<div class="exam-layout" id="quiz-box" style="display:none;">
+  <div class="main-column">
+    <div class="result-banner" id="result"></div>
+    <div id="questions-container"></div>
+  </div>
+
+  <div class="sidebar-column">
+    <div class="timer-box">
+      <span>Thời gian còn lại</span>
+      <div id="timer">45:00</div>
+    </div>
+
+    <div class="progress-info">
+      <span>Tiến độ hoàn thành</span>
+      <span id="progress-text">0/88 câu</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="nav-grid-title">Bảng điều hướng câu hỏi</div>
+    <div class="nav-grid" id="nav-grid"></div>
+
+    <button class="btn-primary" id="submit-btn" style="width:100%; padding: 14px;" onclick="submitQuiz()">Nộp Bài &amp; Chấm Điểm</button>
+    <button class="btn-primary" id="retry-btn" style="width:100%; padding: 14px; background: #475569; display:none;" onclick="location.reload()">Làm Lại Đề Thi</button>
+  </div>
+</div>
+
+<script>
+  const rawQuestions = [{"Loai": "MCQ", "CauHoi": "Sự tranh đua, đấu tranh giữa các chủ thể kinh tế trong sản xuất, kinh doanh hàng hóa nhằm giành những điều kiện thuận lợi để thu được nhiều lợi nhuận là nội dung của khái niệm", "A": "lợi tức.", "B": "tranh giành.", "C": "cạnh tranh.", "D": "đấu tranh.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Một trong những nguyên nhân dẫn đến hiện tượng cạnh tranh giữa các chủ thể kinh tế là do có sự khác nhau về", "A": "điều kiện sản xuất.", "B": "giá trị thặng dư.", "C": "nguồn gốc nhân thân.", "D": "quan hệ tài sản.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Người sản xuất, kinh doanh cố giành lấy các điều kiện thuận lợi, tránh được những rủi ro, bất lợi trong sản xuất và lưu thông hàng hóa, dịch vụ là một trong những nguyên nhân dẫn đến", "A": "sản xuất.", "B": "tăng vốn.", "C": "đầu tư.", "D": "cạnh tranh.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Trong sản xuất và lưu thông hàng hoá cạnh tranh dùng để gọi tắt cho cụm từ nào sau đây?", "A": "Cạnh tranh văn hoá.", "B": "Cạnh tranh kinh tế.", "C": "Cạnh tranh chính trị.", "D": "Cạnh tranh sản xuất.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Câu tục ngữ “Thương trường như chiến trường” phản ánh quy luật kinh tế nào dưới đây?", "A": "Quy luật cung cầu", "B": "Quy luật giá trị", "C": "Quy luật lưu thông tiền tệ", "D": "Quy luật cạnh tranh", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Trong nền kinh tế thị trường, nói đến tính chất của cạnh tranh là nói đến việc", "A": "ganh đua, đấu tranh", "B": "thu được nhiều lợi nhuận", "C": "giành giật khách hàng", "D": "giành quyền lợi về mình", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Trong sản xuất và kinh doanh hàng hóa, vai trò tích cực của cạnh tranh thể hiện ở việc những người sản xuất vì giành nhiều lợi nhuận về mình đã không ngừng", "A": "kích thích lực lượng sản xuất phát triển.", "B": "làm cho môi trường bị suy thoái.", "C": "thúc đẩy đầu cơ tích trữ.", "D": "sử dụng những thủ đoạn phi pháp", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Trong nền kinh tế thị trường, cạnh tranh có vai trò như thế nào đối với sự phát triển?", "A": "Cơ sở.", "B": "Triệt tiêu.", "C": "Nền tảng.", "D": "Động lực.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Một trong những yếu tố ảnh hưởng đến cung là", "A": "giá cả của hàng hóa đó.", "B": "nguồn gốc của hàng hóa.", "C": "chất lượng của hàng hóa.", "D": "vị thế của hàng hóa đó.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Trong nền kinh tế thị trường, nếu giá cả các yếu tố đầu vào của sản xuất như tiền công, giá nguyên vật liệu, tiền thuê đất,... giảm giá thì sẽ tác động như thế nào đến cung hàng hóa?", "A": "Cung giảm xuống.", "B": "Cung tăng lên.", "C": "Cung không đổi.", "D": "Cung bằng cầu.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Trong nền kinh tế thị trường, nếu giá cả các yếu tố đầu vào của sản xuất như tiền công, giá nguyên vật liệu, tiền thuê đất,... tăng giá thì sẽ tác động như thế nào đến cung hàng hóa?", "A": "Cung giảm xuống.", "B": "Cung tăng lên.", "C": "Cung không đổi.", "D": "Cung bằng cầu.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Trong sản xuất và lưu thông hàng hóa, bản chất mối quan hệ cung - cầu phản ánh mối quan hệ tác động qua lại giữa", "A": "người bán và người bán.", "B": "người mua và người mua.", "C": "người sản xuất với người tiêu dùng.", "D": "người sản xuất và người đầu tư.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Trong sản xuất và lưu thông hàng hóa, khi lượng cầu có xu hướng tăng lên sẽ làm cho lượng cung có xu hướng như thế nào?", "A": "Lượng cung tăng.", "B": "Lượng cung giảm.", "C": "Lượng cung cân bằng.", "D": "Lượng cung giữ nguyên", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Trong nền kinh tế hàng hóa, khi trên thị trường có hiện tượng giá cả tăng thì sẽ tác động đến cung và cầu như thế nào?", "A": "Cung tăng, cầu giảm.", "B": "Cung giảm, cầu tăng.", "C": "Cung và cầu giảm.", "D": "Cung và cầu tăng.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Cung và giá cả có mối quan hệ như thế nào?", "A": "Giá thấp thì cung tăng", "B": "Giá cao thì cung giảm", "C": "Giá cao thì cung tăng", "D": "Giá biến động nhưng cung không biến động.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Thông qua pháp luật, chính sách nhằm cân đối lại cung – cầu là sự vận dụng quan hệ cung cầu của chủ thể nào sau đây?", "A": "nhà nước.", "B": "người kinh doanh.", "C": "người tiêu dùng.", "D": "người sản xuất.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Trong nền kinh tế, khi mức giá chung các hàng hoá, dịch vụ của nền kinh tế tăng một cách liên tục trong một thời gian nhất định được gọi là", "A": "lạm phát.", "B": "tiền tệ.", "C": "cung cầu.", "D": "thị trường.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Trong nền kinh tế, dấu hiệu cơ bản để nhận biết nền kinh tế đó đang ở trong thời kỳ lạm phát đó là sự", "A": "tăng giá hàng hóa, dịch vụ.", "B": "giảm giá hành hóa, dịch vụ.", "C": "gia tăng nguồn cung hàng hóa.", "D": "suy giảm nguồn cung hàng hóa.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Sự tăng mức giá chung các hàng hóa, dịch vụ của nền kinh tế (thường tính bằng chỉ số giá tiêu dùng CPI) một cách liên tục trong một thời gian nhất định được gọi là", "A": "tăng trưởng.", "B": "lạm phát.", "C": "khủng hoảng.", "D": "suy thoái.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Khi mức độ tăng giá của hàng hóa và dịch vụ ở một con số điều đó phản ánh mức độ lạm phát của nền kinh tế đó ở mức độ", "A": "lạm phát vừa phải.", "B": "lạm phát phi mã.", "C": "siêu lạm phát.", "D": "không đáng kể.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Trong nền kinh tế, khi mức độ tăng của giá cả ở một con số hằng năm từ 0% đến dưới 10% khi đó nền kinh tế có mức độ", "A": "lạm phát vừa phải.", "B": "lạm phát phi mã.", "C": "siêu lạm phát.", "D": "lạm phát tuyệt đối.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Trong nền kinh tế, khi mức độ tăng của giá cả ở hai con số trở lên hằng năm, gây bất ổn cho nền kinh tế khi đó lạm phát của nền kinh tế ở mức độ", "A": "lạm phát vừa phải.", "B": "lạm phát phi mã.", "C": "siêu lạm phát.", "D": "lạm phát tượng trưng.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Khi mức giá chung của nền kinh tế tăng liên tục (10% ≤ tỉ lệ lạm phát < 1.000%) khiến đồng tiền mất giá nhanh chóng là loại lạm phát nào sau đây?", "A": "Siêu lạm phát.", "B": "Lạm phát vừa phải.", "C": "Thiếu lạm phát.", "D": "Lạm phát phi mã.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Trong nền kinh tế thị trường, khi giá cả tăng lên với tốc độ vượt xa mức lạm phát phi mã thì nền kinh tế đó ở vào trạng thái", "A": "lạm phát vừa phải.", "B": "lạm phát phi mã.", "C": "siêu lạm phát.", "D": "lạm phát toàn diện", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Tình trạng người lao động mong muốn có việc làm nhưng chưa tìm được việc làm là nội dung của khái niệm", "A": "thất nghiệp.", "B": "lạm phát.", "C": "thu nhập.", "D": "khủng hoảng.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Thất nghiệp gắn liền với sự biến động cơ cấu kinh tế và sự thay đổi của công nghệ dẫn đến yêu cầu lao động có trình độ cao hơn, lao động không đáp ứng yêu cầu bị đào thải được gọi là", "A": "thất nghiệp cơ cấu.", "B": "thất nghiệp tạm thời.", "C": "thất nghiệp chu kì.", "D": "thất nghiệp tự nguyện.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Người lao động không có việc làm do có sự thay đổi phương thức sản xuất trong một ngành thuộc loại hình thất nghiệp nào sau đây?", "A": "Thất nghiệp tạm thời.", "B": "Thất nghiệp thời vụ.", "C": "Thất nghiệp chu kì.", "D": "Thất nghiệp cơ cấu.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Tình trạng thất nghiệp xuất hiện khi người lao động thay đổi công việc hoặc chỗ ở chưa xin được việc làm mới nên tạm thời thất nghiệp thuộc loại hình thất nghiệp nào?", "A": "Thất nghiệp tạm thời.", "B": "Thất nghiệp cơ cấu.", "C": "Thất nghiệp chu kì.", "D": "Thất nghiệp tự nguyện.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Người lao động không có việc làm do sự thay đổi của công nghệ dẫn đến yêu cầu lao động có trình độ cao hơn thuộc loại hình thất nghiệp nào sau đây?", "A": "Thất nghiệm cơ cấu.", "B": "Thất nghiệm tạm thời.", "C": "Thất nghiệp tự nguyện.", "D": "Thất nghiệm chu kỳ.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Người lao động không có việc làm khi nền kinh tế bị suy thoái, khủng hoảng là loại hình thất nghiệp nào dưới đây?", "A": "Thất nghiệp cơ cấu.", "B": "Thất nghiệp tự nguyện.", "C": "Thất nghiệp tạm thời.", "D": "Thất nghiệp chu kì.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Tình trạng thất nghiệp xuất hiện do tính chu kì của nền kinh tế khi nền kinh tế bị suy thoái hoặc khủng hoảng dẫn đến mức cầu chung về lao động giảm thuộc loại hình thất nghiệp nào?", "A": "Thất nghiệp tạm thời.", "B": "Thất nghiệp cơ cấu.", "C": "Thất nghiệp chu kì.", "D": "Thất nghiệp tự nguyện.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Thất nghiệp phát sinh do sự dịch chuyển không ngừng của người lao động giữa các vùng, các loại công việc hoặc giữa các giai đoạn khác nhau trong cuộc sống được gọi là thất nghiệp", "A": "tạm thời.", "B": "ngẫu nhiên.", "C": "bắt buộc.", "D": "tự nguyện.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Trong hoạt động sản xuất, lao động có vai trò như là một yếu tố", "A": "đầu vào.", "B": "đầu ra.", "C": "thứ yếu.", "D": "độc lập.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Sự thỏa thuận giữa người bán sức lao động và người mua sức lao động về tiền công, tiền lương và các điều kiện làm việc khác là nội dung của khái niệm", "A": "thị trường lao động.", "B": "thị trường tài chính.", "C": "thị trường tiền tệ.", "D": "thị trường sức lao động.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Khi tham gia vào thị trường lao động, cung về sức lao động gắn liền với chủ thể nào dưới đây?", "A": "Người mua sức lao động.", "B": "Người bán sức lao động.", "C": "Người môi giới lao động.", "D": "Người phân phối lao động.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Việc làm là hoạt động lao động", "A": "bất kỳ nào của con người nhằm rèn luyện sức khỏe.", "B": "tạo ra sản phẩm vật chất và được Nhà nước cấp vốn.", "C": "tạo ra thu nhập và không bị pháp luật cấm.", "D": "toàn thời gian do các cơ quan nhà nước tổ chức.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Nơi gặp gỡ, trao đổi mua bán hàng hóa việc làm giữa người lao động và người sử dụng lao động được gọi là", "A": "thị trường tài chính.", "B": "thị trường tiền tệ.", "C": "thị trường việc làm.", "D": "thị trường chứng khoán.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Thị trường việc làm thực hiện chức năng kết nối cung – cầu lao động thông qua hình thức nào sau đây?", "A": "Các phiên giao dịch việc làm.", "B": "Các cuộc họp hội đồng quản trị.", "C": "Các sàn giao dịch bất động sản.", "D": "Các trung tâm đấu giá tài sản.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Thông qua các dịch vụ kết nối giữa nhà tuyển dụng và người lao động, thị trường việc làm giúp thị trường lao động nhanh chóng đạt đến trạng thái", "A": "dư thừa lao động trầm trọng.", "B": "độc quyền tuyển dụng.", "C": "thiếu hụt lực lượng lao động.", "D": "cân bằng cung – cầu lao động.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Theo xu hướng phát triển của thị trường lao động Việt Nam hiện nay, sự chuyển dịch nghề nghiệp gắn liền với yếu tố nào sau đây?", "A": "Lao động thủ công chưa qua đào tạo.", "B": "Nguồn nhân lực có kỹ năng mềm.", "C": "Giảm cầu về ngoại ngữ và tin học.", "D": "Hạn chế hoạt động hợp tác quốc tế.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Một trong những lợi thế nội tại giúp cá nhân tạo ý tưởng kinh doanh đó là", "A": "sự đam mê, hiểu biết.", "B": "chính sách của nhà nước.", "C": "địa điểm kinh doanh.", "D": "nhu cầu thị trường.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Để đánh giá và khẳng định một cơ hội kinh doanh tốt, chủ kinh doanh cần dựa trên bốn tiêu chí cơ bản nào?", "A": "Chi phí, lợi nhuận, thuế và mặt bằng.", "B": "Điểm mạnh, điểm yếu, cơ hội và thách thức.", "C": "Ý tưởng, vốn, nhân sự và công nghệ.", "D": "Sản phẩm, giá cả, phân phối và xúc tiến.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Sự xuất hiện của những điều kiện, hoàn cảnh thuận lợi để chủ thể kinh doanh thực hiện được mục tiêu kinh doanh được gọi là", "A": "ý tưởng kinh doanh.", "B": "cơ hội kinh doanh.", "C": "mục tiêu kinh doanh.", "D": "chiến lược kinh doanh.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Người kinh doanh biết tổ chức, thiết lập các mối quan hệ trong kinh doanh và điều hành bộ máy doanh nghiệp hoạt động hiệu quả là biểu hiện của", "A": "năng lực nghiên cứu.", "B": "năng lực học tập.", "C": "năng lực chuyên môn.", "D": "năng lực quản lí.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Việc xây dựng ý tưởng kinh doanh đóng vai trò quan trọng như thế nào đối với chủ thể kinh doanh?", "A": "Giúp loại bỏ hoàn toàn rủi ro thất bại.", "B": "Đảm bảo doanh nghiệp không phải nộp thuế.", "C": "Xác định được mục tiêu kinh doanh.", "D": "Thay thế hoàn toàn các nguồn lực tài chính.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Các nguồn giúp tạo ý tưởng kinh doanh của chủ thể sản xuất kinh doanh xuất phát từ yếu tố nào dưới đây?", "A": "Mâu thuẫn của chủ thể sản xuất.", "B": "Điểm yếu nội tại và khó khăn bên ngoài.", "C": "Khó khăn của chủ thể sản xuất.", "D": "Lợi thế nội tại và cơ hội bên ngoài.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Việc cập nhật tri thức mới, học hỏi kinh nghiệm và tự hoàn thiện các kĩ năng nghề nghiệp thể hiện năng lực nào sau đây của người kinh doanh?", "A": "Năng lực chuyên môn.", "B": "Năng lực lãnh đạo.", "C": "Năng lực học tập.", "D": "Năng lực quản lý.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Việc chủ thể kinh doanh đánh giá đúng cơ hội kinh doanh có vai trò quan trọng nào sau đây?", "A": "Làm cơ sở để xây dựng kế hoạch, phát huy điểm mạnh và hạn chế rủi ro.", "B": "Là căn cứ pháp lý bắt buộc để doanh nghiệp đi vào hoạt động.", "C": "Là giải pháp giúp triệt tiêu hoàn toàn các bất lợi từ môi trường.", "D": "Là yếu tố quyết định việc thay thế hoàn toàn các nguồn lực.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Việc người kinh doanh đưa ra định hướng chiến lược, thể hiện sự năng động, sáng tạo và nhanh nhạy nắm bắt cơ hội kinh doanh là biểu hiện của", "A": "năng lực lãnh đạo.", "B": "năng lực chuyên môn.", "C": "năng lực pháp lý.", "D": "năng lực công nghệ.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Một trong những đặc điểm của ý tưởng kinh doanh là ý tưởng đó phải có", "A": "tính quốc tế.", "B": "tính bất khả thi.", "C": "tính nhân loại.", "D": "tính sáng tạo.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Một trong những đặc tính cơ bản để xác định một ý tưởng kinh doanh đã trở thành cơ hội kinh doanh là phải có", "A": "tính rủi ro cao.", "B": "tính tạm thời.", "C": "tính hấp dẫn.", "D": "tính ngắn hạn.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Ý tưởng kinh doanh được hiểu là những suy nghĩ, sáng kiến có tính sáng tạo, khả thi nhằm", "A": "giải quyết rủi ro pháp lý.", "B": "mang lại lợi nhuận trong kinh doanh.", "C": "thay đổi chính sách kinh tế.", "D": "triệt tiêu các đối thủ cạnh tranh.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Đối với chủ thể sản xuất, kinh doanh, đạo đức kinh doanh biểu hiện tập trung nhất ở đức tính nào dưới đây?", "A": "Tính thật thà.", "B": "Tính trung thực.", "C": "Tính quyết đoán.", "D": "Tính kiên trì.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Đạo đức kinh doanh là đạo đức được vận dụng vào", "A": "hoạt động văn hóa – xã hội.", "B": "hoạt động sản xuất – kinh doanh.", "C": "hoạt động sáng tạo nghệ thuật.", "D": "hoạt động tiêu dùng sản phẩm.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Đối với Nhà nước và xã hội, đạo đức kinh doanh của chủ thể sản xuất kinh doanh không biểu hiện ở hành vi, việc làm nào dưới đây?", "A": "Tuân thủ quy định của pháp luật.", "B": "Nộp thuế đầy đủ và đúng hạn.", "C": "Không sản xuất hàng quốc cấm.", "D": "Sử dụng các thủ đoạn phi pháp.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Trong các yếu tố dưới đây, yếu tố nào góp phần hình thành nên đạo đức kinh doanh của các chủ thể?", "A": "Nhanh nhẹn, quyết đoán trong mọi trường hợp.", "B": "Tính trung thực và tôn trọng con người.", "C": "Linh hoạt trong mọi hoàn cảnh.", "D": "Nắm bắt kịp thời tâm lí khách hàng.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Trong quá trình tiến hành hoạt động sản xuất kinh doanh, chủ doanh nghiệp luôn luôn thực hiện tốt việc tuân thủ pháp luật là biểu hiện của phẩm chất đạo đức nào dưới dưới đây?", "A": "Cần cù.", "B": "Gắn kết.", "C": "Trách nhiệm.", "D": "Hợp tác.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Đối với hoạt động sản xuất, kinh doanh, đạo đức kinh doanh cần thiết trong hoạt động nào dưới đây của lãnh đạo doanh nghiệp?", "A": "Quản lí doanh nghiệp.", "B": "Bảo trợ truyền thông.", "C": "Làm công tác xã hội.", "D": "Bảo lãnh ngân hàng.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Việc các chủ thể sản xuất kinh doanh luôn tuân thủ đầy đủ các quy định về nghĩa vụ bảo vệ môi trường khi tiến hành kinh doanh là đã thực hiện tốt phẩm chất đạo đức nào dưới đây khi kinh doanh?", "A": "Trung thực.", "B": "Trách nhiệm.", "C": "Tôn trọng.", "D": "Hợp tác", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Đạo đức kinh doanh thể hiện ở nguyên tắc nào dưới đây?", "A": "Tôn trọng bản thân mình.", "B": "Tôn trọng con người.", "C": "Tôn trọng lợi ích nhóm.", "D": "Tôn trọng lợi ích của bản thân.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Một trong những biểu hiện của đạo đức kinh doanh là các chủ thể đó phải có", "A": "chữ tín", "B": "nhiều tiền.", "C": "cổ phiếu.", "D": "địa vị.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Một trong những biểu hiện của đạo đức kinh doanh là các chủ thể đó luôn luôn rèn luyện cho mình đức tính", "A": "nóng nảy", "B": "trung thực.", "C": "cương quyết.", "D": "nhân nhượng.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Một trong những biểu hiện của đạo đức kinh doanh là các chủ thể đó luôn luôn rèn luyện cho mình đức tính", "A": "nhân nhượng.", "B": "trách nhiệm.", "C": "vô tư.", "D": "tư lợi", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Bản chất và nguyên nhân sâu xa dẫn đến hiện tượng cạnh tranh giữa các chủ thể kinh tế trong nền kinh tế thị trường là gì?", "A": "Sự khác biệt về ý chí và mục đích chủ quan của từng cá nhân trong kinh doanh.", "B": "Sự tồn tại của nhiều chủ sở hữu với tư cách là những đơn vị kinh tế độc lập, tự chủ và có điều kiện sản xuất khác nhau.", "C": "Do Nhà nước ban hành quy định bắt buộc các doanh nghiệp phải đối đầu với nhau.", "D": "Do nguồn lực của xã hội quá dồi dào khiến các doanh nghiệp phải tranh giành thị phần.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Doanh nghiệp A liên tục đầu tư đổi mới công nghệ, áp dụng dây chuyền sản xuất tự động hóa để hạ giá thành sản phẩm và nâng cao chất lượng. Việc làm này thể hiện mặt tích cực nào của cạnh tranh?", "A": "Kích thích lực lượng sản xuất, khoa học - kỹ thuật phát triển và năng suất lao động tăng lên.", "B": "Làm cho tài nguyên thiên nhiên được khai thác triệt để và cạn kiệt nhanh chóng mà không mang lại hiệu quả.", "C": "Loại bỏ hoàn toàn các doanh nghiệp vừa và nhỏ ra khỏi thị trường.", "D": "Đảm bảo mọi doanh nghiệp đều thu được lợi nhuận hoàn toàn bằng nhau.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Hành vi nào sau đây là biểu hiện của tác động tiêu cực trong cạnh tranh giữa các doanh nghiệp trên thị trường?", "A": "Công ty X giảm giá bán nhờ tiết kiệm chi phí vận chuyển nội bộ.", "B": "Công ty Y tung tin đồn thất thiệt về chất lượng sản phẩm của đối thủ cạnh tranh nhằm hạ bệ uy tín.", "C": "Công ty Z cải tiến mẫu mã bao bì sản phẩm bắt mắt và thân thiện với môi trường hơn.", "D": "Công ty W tăng cường dịch vụ bảo hành miễn phí cho khách hàng.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Trong nền kinh tế thị trường, để giành lấy khách hàng và ưu thế kinh doanh, việc làm nào sau đây được xem là cạnh tranh lành mạnh?", "A": "Bắt tay với đối thủ để độc quyền ấn định giá cao ép người tiêu dùng.", "B": "Nâng cao chất lượng dịch vụ chăm sóc khách hàng và bảo hành sản phẩm.", "C": "Trốn thuế để có giá bán thấp hơn đối thủ cạnh tranh một cách bất hợp pháp.", "D": "Sử dụng chiêu trò quảng cáo sai sự thật về công dụng của sản phẩm.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Vì sao cạnh tranh lại thúc đẩy các đơn vị kinh tế phải sử dụng các nguồn lực một cách tiết kiệm và có hiệu quả nhất?", "A": "Vì Nhà nước sẽ tịch thu tài sản nếu doanh nghiệp lãng phí nguyên liệu.", "B": "Vì ai sử dụng nhiều nguyên liệu nhất sẽ chiến thắng trên thị trường.", "C": "Vì chi phí sản xuất thấp hơn giúp doanh nghiệp nâng cao khả năng cạnh tranh về giá", "D": "Vì nguồn lực kinh tế trong xã hội là vô tận nên cần phải sử dụng thật nhiều.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Tại sao Nhà nước cần phải đóng vai trò quản lý, pháp luật hóa và kiểm soát cạnh tranh trong nền kinh tế thị trường?", "A": "Để triệt tiêu hoàn toàn sự cạnh tranh giữa các doanh nghiệp tư nhân.", "B": "Để ấn định mức lợi nhuận cố định bằng nhau cho tất cả các doanh nghiệp.", "C": "Để Nhà nước trực tiếp đứng ra sản xuất và phân phối mọi loại hàng hóa trên thị trường.", "D": "Để khắc phục những mặt tiêu cực của cạnh tranh .", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Tình trạng khi giá cả nguyên, vật liệu, giá thuê nhân công tăng làm giảm sản lượng hàng hóa, đẩy mức giá chung của nền kinh tế tăng lên là biểu hiện nguyên nhân nào của lạm phát?", "A": "Tổng cầu của nền kinh tế tăng.", "B": "Ngân sách bị thâm hụt.", "C": "Chi phí sản xuất tăng.", "D": "Thu nhập của người dân giảm.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Đối với nền kinh tế, khi lạm phát xảy ra sẽ khiến chi phí và các yếu tố đầu vào tăng cao từ đó dẫn đến hậu quả là các doanh nghiệp", "A": "đẩy mạnh xuất khẩu hàng hóa.", "B": "mở rộng quy mô sản xuất.", "C": "tăng cường tiềm lực tài chính.", "D": "thu hẹp quy mô sản xuất.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Để kiềm chế tình trạng lạm phát phát sinh do lượng tiền mặt trong lưu thông vượt quá mức cần thiết, Nhà nước thường áp dụng biện pháp nào sau đây?", "A": "Giảm lãi suất huy động của các ngân hàng.", "B": "Đẩy mạnh chi tiêu ngân sách cho đầu tư công.", "C": "Thực hiện chính sách giảm mức cung tiền.", "D": "Giảm thuế suất thuế thu nhập cá nhân.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Nguyên nhân nào dưới đây là nguyên nhân khách quan khiến người lao động có nguy cơ lâm vào tình trạng thất nghiệp?", "A": "Do vi phạm hợp đồng lao động.", "B": "Cơ chế tinh giản lao động.", "C": "Không hài lòng với công việc.", "D": "Thiếu kỹ năng làm việc.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Một trong những giải pháp để giải quyết vấn đề thất nghiệp ở nước ta hiện nay đó là nhà nước cần có chính sách phù hợp để", "A": "chia đều lợi nhuận thường niên.", "B": "độc quyền phân loại hàng hóa.", "C": "làm trái thỏa ước lao động tập thể.", "D": "sử dụng hiệu quả các nguồn vốn.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Nguyên nhân nào sau đây là nguyên nhân chủ quan dẫn đến người lao động có nguy cơ lâm vào tình trạng thất nghiệp?", "A": "Do cơ sở kinh doanh đóng cửa.", "B": "Mất cân đối cung cầu lao động.", "C": "Bị kỷ luật do vi phạm hợp đồng.", "D": "Nền kinh tế rơi vào khủng hoảng.", "DapAn": "C"}, {"Loai": "MCQ", "CauHoi": "Thông tin: Năm 2025, lạm phát ở Việt Nam được kiểm soát ở mức thấp là 3,23%. Yếu tố quan trọng để kiểm soát lạm phát là sự chỉ đạo quyết liệt của Chính phủ, cùng sự vào cuộc tích cực, chủ động của các bộ, ngành, địa phương thực hiện đồng bộ, hiệu quả các giải pháp quản lý, điều hành giá đã được đề ra trong kịch bản điều hành giá ngay từ đầu năm. Về việc điều hành giá trên thị trường, các mặt hàng do Nhà nước định giá được giữ ổn định, chưa xem xét tăng giá. Một số hàng hóa, dịch vụ quan trọng, thiết yếu tiếp tục được đề xuất giảm giá để hỗ trợ nền kinh tế, tăng chi sử dụng Quỹ bình ổn giá xăng dầu để hạn chế mức tăng giá xăng dầu trong nước trước biến động tăng của giá thế giới. Câu hỏi: Với mức tăng chỉ số giá tiêu dùng 3,23% trong thông tin trên, tình hình lạm phát của nền kinh tế thuộc loại hình lạm phát nào sau đây?", "A": "Lạm phát tự phát.", "B": "Lạm phát vừa phải.", "C": "Lạm phát phi mã.", "D": "Siêu lạm phát.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Thông tin: Năm 2025, lạm phát ở Việt Nam được kiểm soát ở mức thấp là 3,23%. Yếu tố quan trọng để kiểm soát lạm phát là sự chỉ đạo quyết liệt của Chính phủ, cùng sự vào cuộc tích cực, chủ động của các bộ, ngành, địa phương thực hiện đồng bộ, hiệu quả các giải pháp quản lý, điều hành giá đã được đề ra trong kịch bản điều hành giá ngay từ đầu năm. Về việc điều hành giá trên thị trường, các mặt hàng do Nhà nước định giá được giữ ổn định, chưa xem xét tăng giá. Một số hàng hóa, dịch vụ quan trọng, thiết yếu tiếp tục được đề xuất giảm giá để hỗ trợ nền kinh tế, tăng chi sử dụng Quỹ bình ổn giá xăng dầu để hạn chế mức tăng giá xăng dầu trong nước trước biến động tăng của giá thế giới. Câu hỏi: Để kiểm soát, kiềm chế lạm phát Nhà nước không sử dụng biện pháp nào dưới đây?", "A": "Hỗ trợ thu nhập cho người gặp khó khăn.", "B": "Quản lí thị trường qua việc điều hành giá.", "C": "Sử dụng quỹ dự trữ quốc giá để bình ổn giá.", "D": "Tăng chi tiêu công để kích cầu nền kinh tế.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Thông tin: Năm 2025, lạm phát ở Việt Nam được kiểm soát ở mức thấp là 3,23%. Yếu tố quan trọng để kiểm soát lạm phát là sự chỉ đạo quyết liệt của Chính phủ, cùng sự vào cuộc tích cực, chủ động của các bộ, ngành, địa phương thực hiện đồng bộ, hiệu quả các giải pháp quản lý, điều hành giá đã được đề ra trong kịch bản điều hành giá ngay từ đầu năm. Về việc điều hành giá trên thị trường, các mặt hàng do Nhà nước định giá được giữ ổn định, chưa xem xét tăng giá. Một số hàng hóa, dịch vụ quan trọng, thiết yếu tiếp tục được đề xuất giảm giá để hỗ trợ nền kinh tế, tăng chi sử dụng Quỹ bình ổn giá xăng dầu để hạn chế mức tăng giá xăng dầu trong nước trước biến động tăng của giá thế giới. Câu hỏi: Kết quả kiềm chế, kiểm soát tình hình lạm phát được thể hiện thông qua nội dung nào dưới đây?", "A": "Giá cả trên thị trường ổn định.", "B": "Xác định được nhu cầu của người tiêu dùng.", "C": "Tham gia quản lí, điều hành giá của Nhà nước.", "D": "Lợi nhuận thực tế của doanh nghiệp chưa tăng.", "DapAn": "A"}, {"Loai": "MCQ", "CauHoi": "Thông tin: Trong bối cảnh thị trường xuất khẩu biến động phức tạp và chi phí đầu vào tăng cao thời gian gần đây, nhiều doanh nghiệp sản xuất và dịch vụ buộc phải thu hẹp quy mô hoặc ngừng hoạt động. Chị M – trưởng phòng nhân sự tại công ty may mặc X đã gắn bó hơn 15 năm không ngờ tới việc công ty phải giải thể vĩnh viễn do thua lỗ kéo dài và mất đơn hàng. Em trai của chị là anh T cũng vừa mất việc sau 4 năm làm việc tại một xưởng cơ khí vì quy trình sản xuất chuyển sang tự động hóa, dây chuyền CNC hiện đại trong khi anh chưa kịp đào tạo lại kỹ năng mới. Việc cả hai cùng mất nguồn thu nhập khiến chi tiêu sinh hoạt của gia đình trở nên chật vật. Câu hỏi: Chị M, trưởng phòng nhân sự của công ty may mặc X bị mất việc do công ty giải thể vĩnh viễn vì thua lỗ kéo dài thuộc loại thất nghiệp nào sau đây?", "A": "Thất nghiệp tạm thời.", "B": "Thất nghiệp chu kì.", "C": "Thất nghiệp tự nhiên.", "D": "Thất nghiệp cơ cấu.", "DapAn": "B"}, {"Loai": "MCQ", "CauHoi": "Thông tin: Trong bối cảnh thị trường xuất khẩu biến động phức tạp và chi phí đầu vào tăng cao thời gian gần đây, nhiều doanh nghiệp sản xuất và dịch vụ buộc phải thu hẹp quy mô hoặc ngừng hoạt động. Chị M – trưởng phòng nhân sự tại công ty may mặc X đã gắn bó hơn 15 năm không ngờ tới việc công ty phải giải thể vĩnh viễn do thua lỗ kéo dài và mất đơn hàng. Em trai của chị là anh T cũng vừa mất việc sau 4 năm làm việc tại một xưởng cơ khí vì quy trình sản xuất chuyển sang tự động hóa, dây chuyền CNC hiện đại trong khi anh chưa kịp đào tạo lại kỹ năng mới. Việc cả hai cùng mất nguồn thu nhập khiến chi tiêu sinh hoạt của gia đình trở nên chật vật. Câu hỏi: Anh T bị mất việc do dây chuyền sản xuất chuyển sang tự động hóa, hiện đại hóa trong khi bản thân chưa đáp ứng được yêu cầu kỹ năng mới thuộc loại thất nghiệp nào sau đây?", "A": "Thất nghiệp tạm thời.", "B": "Thất nghiệp chu kì.", "C": "Thất nghiệp tự nhiên.", "D": "Thất nghiệp cơ cấu.", "DapAn": "D"}, {"Loai": "MCQ", "CauHoi": "Thông tin: Trong bối cảnh thị trường xuất khẩu biến động phức tạp và chi phí đầu vào tăng cao thời gian gần đây, nhiều doanh nghiệp sản xuất và dịch vụ buộc phải thu hẹp quy mô hoặc ngừng hoạt động. Chị M – trưởng phòng nhân sự tại công ty may mặc X đã gắn bó hơn 15 năm không ngờ tới việc công ty phải giải thể vĩnh viễn do thua lỗ kéo dài và mất đơn hàng. Em trai của chị là anh T cũng vừa mất việc sau 4 năm làm việc tại một xưởng cơ khí vì quy trình sản xuất chuyển sang tự động hóa, dây chuyền CNC hiện đại trong khi anh chưa kịp đào tạo lại kỹ năng mới. Việc cả hai cùng mất nguồn thu nhập khiến chi tiêu sinh hoạt của gia đình trở nên chật vật. Câu hỏi: Đối với người lao động, khi bị thất nghiệp sẽ dẫn đến tình trạng nào sau đây?", "A": "Thu nhập ổn định và tăng cao hơn.", "B": "Gặp nhiều khó khăn trong đời sống.", "C": "Mở rộng được nhiều cơ hội thăng tiến ngay lập tức.", "D": "Giảm bớt áp lực chi tiêu gia đình.", "DapAn": "B"}, {"Loai": "TF", "CauHoi": "Trong năm 2026, áp lực lạm phát chịu tác động lớn từ biến động giá năng lượng thế giới và lộ trình điều chỉnh giá một số dịch vụ công. Trong 6 tháng đầu năm, chỉ số giá tiêu dùng (CPI) bình quân tăng 4,38% so với cùng kỳ năm trước; sang quý III tăng 4,8% và bình quân 10 tháng năm 2026 tăng 4,57%, sát với mục tiêu kiểm soát khoảng 4,5% mà Quốc hội đề ra. Có được sự ổn định trong vùng kiểm soát như vậy là do trong năm nhiều giải pháp điều hành vĩ mô được Chính phủ triển khai đồng bộ như: điều hành chính sách tiền tệ chủ động, linh hoạt; giữ ổn định tỷ giá và thị trường ngoại hối; đẩy mạnh giải ngân vốn đầu tư công; tăng cường kiểm tra, niêm yết giá và xử lý nghiêm hành vi đầu cơ, găm hàng. Theo đó, nguồn cung các mặt hàng thiết yếu được bảo đảm, không xảy ra tình trạng khan hiếm hay sốt giá cục bộ. Ngoài ra, việc giãn lộ trình điều chỉnh giá dịch vụ y tế, giáo dục và duy trì các chính sách hỗ trợ thuế, phí cũng góp phần giảm áp lực lên mặt bằng giá chung. Vì vậy, trong bối cảnh kinh tế thế giới nhiều biến động, Việt Nam vẫn cơ bản kiểm soát tốt lạm phát trong năm 2026.", "A": "Xét về tổng thể, năm 2026 mức lạm phát ở nước ta ở mức độ lạm phát vừa phải.", "B": "Giảm mặt bằng lãi xuất, cho vay tín dụng và giảm thuế là các công cụ quan trọng để kiềm chế lạm phát.", "C": "Về mặt kinh tế, lạm phát vừa phải là động lực để phát triển kinh tế.", "D": "Các biện pháp kiềm chế lạm phát của nhà nước trong năm 2026 đã góp phần ổn định đời sống nhân dân.", "DapAn": "Đ-S-Đ-Đ"}, {"Loai": "TF", "CauHoi": "Vào dịp cuối năm nắm bắt tâm lý do nhu cầu mua sắm hàng hoá, dịch vụ của người dân tăng cao vì vậy giá nguyên vật liệu đầu vào tăng dần. Đồng thời, do ảnh hưởng thị trường thế giới, giá xăng trong nước cũng được điều chỉnh tăng qua nhiều lần làm tăng chi phí sản xuất của các doanh nghiệp. Điều này làm cho giá cả hàng hoá, dịch vụ đồng loạt tăng cao, tạo sức ép lớn lên tỉ lệ lạm phát.", "A": "Nguyên nhân dẫn đến lạm phát là do chi phí đầu vào giảm.", "B": "Giá cả các yếu tố đầu vào của hàng hóa tăng cao sẽ tác động cả đến nguồn cung và cầu về hàng hóa.", "C": "Nhà nước sử dụng công cụ tiền tệ để kiềm chế sự tăng giá của một số mặt hàng.", "D": "Giá cả các yếu tố đầu vào của các ngành sản xuất tăng, sẽ giảm sức cạnh tranh của các doanh nghiệp.", "DapAn": "S-Đ-Đ-Đ"}, {"Loai": "TF", "CauHoi": "Thời gian gần đây, do giá xăng dầu thế giới tăng, chi phí vận tải đường biển tăng, nguồn cung nhập khẩu bị đứt gãy, hàng loạt doanh nghiệp, xí nghiệp A phải tạm ngưng sản xuất, hàng vạn lao động phải nghỉ việc hoặc ngưng việc, thu nhập giảm xuống. Điều này làm giảm tiêu dùng, thu hẹp sản xuất trong nền kinh tế và càng khiến cho các doanh nghiệp lao đao, thua lỗ. Số xí nghiệp tạm ngưng sản xuất hoặc giải thể ngày càng tăng lên. Trên thị trường, giá cả các hàng hóa, dịch vụ thiết yếu như gạo, thịt lợn…leo thang đã khiến cho cuộc sống sinh hoạt của nhiều gia đình bấp bênh, gặp nhiều khó khăn. Nhằm giúp người lao động vơi đi một phần khó khăn, tìm được nguồn sinh kế mới, Nhà nước thực hiện trợ cấp thất nghiệp cho người lao động, hỗ trợ người bị tạm thời ngưng việc…", "A": "Giá xăng dầu thế giới tăng, chi phí vận tải đường biển tăng, nguồn cung nhập khẩu bị đứt gãy, hàng loạt doanh nghiệp, xí nghiệp A phải tạm ngưng sản xuất, hàng vạn lao động phải nghỉ việc là nguyên nhân của lạm phát.", "B": "Trong thông tin trên, tình trạng thất nghiệp gia tăng, hàng vạn lao động phải nghỉ việc, số xí nghiệp tạm ngưng sản xuất hoặc giải thể ngày càng tăng lên là do năng lực chuyên môn của người lao động yếu kém.", "C": "Tình trạng lạm phát cao dẫn đến tình trạng tệ nạn xã hội ngày càng gia tăng.", "D": "Nhà nước thực hiện trợ cấp thất nghiệp cho người lao động, hỗ trợ người bị tạm thời ngưng việc… là thể hiện vai trò của Nhà nước trong việc kiểm soát và kiềm chế thất nghiệp.", "DapAn": "Đ-S-Đ-Đ"}, {"Loai": "TF", "CauHoi": "Kinh tế số, chuyển đổi số là xu hướng tất yếu của Việt Nam và nhiều quốc gia trên thế giới trong bối cảnh hiện nay. Nhưng để phát triển được nền kinh tế số, Việt Nam phải vượt qua một số thách thức về nguồn nhân lực. Kinh tế số phát triển đòi hỏi phải có nguồn nhân lực số để triển khai, tổ chức thực hiện và vận hành nền kinh tế một cách hiệu quả. Sự phát triển khoa học, công nghệ sẽ gây ra sự bất ổn thị trường lao động, làm gia tăng nỗi lo mất việc do tự động hóa, trình độ nhân lực còn thấp, chưa đáp ứng được yêu cầu cải cách kinh tế nói chung và chuyển đổi số nói riêng.", "A": "Nền kinh tế thực hiện quá trình chuyển đổi số, người lao động không đáp ứng được yêu cầu công việc mới là nguyên nhân của thất nghiệp.", "B": "Sự phát triển khoa học, công nghệ sẽ làm gia tăng tình trạng mất việc do tự động hóa, trình độ nhân lực còn thấp, chưa đáp ứng được yêu cầu cải cách kinh tế nói chung và chuyển đổi số nói riêng thuộc loại thất nghiệp theo chu kỳ.", "C": "Để đáp ứng được yêu cầu của kinh tế số, chuyển đổi số đòi hỏi người lao động phải nâng cao trình độ chuyên môn, trình độ tin học, ngoại ngữ…", "D": "Nhà nước cần hỗ trợ kinh phí đào tạo và tái đào tạo người lao động, khuyến khích và hỗ trợ khởi nghiệp tạo việc làm, cải thiện dịch vụ thị trường lao động là thể hiện vai trò của Nhà nước trong việc kiềm chế và kiểm soát thất nghiệp.", "DapAn": "Đ-S-Đ-Đ"}, {"Loai": "TF", "CauHoi": "Anh N tốt nghiệp kĩ sư cơ khí, ban ngày làm việc cố định tại một xưởng sản xuất thiết bị y tế với hợp đồng dài hạn, mức lương 12 triệu đồng/tháng. Buổi tối, anh đăng ký làm tài xế xe công nghệ để kiếm thêm thu nhập mua xe máy mới. Việc chạy xe công nghệ giúp anh có thu nhập linh hoạt nhưng không có bảo hiểm xã hội. Trong khi đó, người bạn cùng phòng là anh Q hiện chưa tìm được việc làm phù hợp nên tranh thủ giúp gia đình làm việc nhà và chưa có thu nhập.", "A": "Công việc ban ngày tại xưởng sản xuất của anh N thuộc loại hình việc làm chính thức vì có hợp đồng lao động và thu nhập ổn định.", "B": "Hoạt động chạy xe công nghệ buổi tối của anh N không được coi là việc làm vì đây chỉ là công việc làm thêm ngoài giờ.", "C": "Anh Q đang làm công việc phụ giúp gia đình nên thuộc nhóm lao động làm việc phi chính thức có hưởng thù lao bằng hiện vật.", "D": "Việc anh N tham gia cả hai công việc thể hiện tính chất đa dạng và linh hoạt của các hình thức việc làm trên thị trường hiện nay.", "DapAn": "Đ-S-S-Đ"}, {"Loai": "TF", "CauHoi": "Tại khu công nghiệp tỉnh X, do hàng loạt nhà máy dệt may mở rộng xưởng sản xuất, tổng số lượng công nhân cần tuyển mới trong quý II là 5.000 người. Tuy nhiên, lực lượng lao động tại địa phương chỉ đáp ứng được 2.000 người. Để giải quyết tình trạng thiếu hụt trầm trọng này mà không vi phạm pháp luật, các doanh nghiệp đã đồng loạt tăng mức lương khởi điểm từ 6,5 triệu lên 9 triệu đồng/tháng, đồng thời cam kết hỗ trợ tiền thuê nhà và xe đưa đón.", "A": "Tình trạng thiếu hụt nhân công tại tỉnh X cho thấy lượng cung lao động đang vượt quá lượng cầu lao động trên thị trường.", "B": "Sự mở rộng quy mô sản xuất của các nhà máy tại tỉnh X làm gia tăng cầu lao động trên thị trường lao động địa phương.", "C": "Việc các doanh nghiệp nâng mức lương và phụ cấp là giải pháp điều chỉnh của thị trường nhằm thu hút nguồn cung lao động.", "D": "Mức lương 9 triệu đồng/tháng phản ánh trạng thái thị trường lao động tỉnh X đã đạt được điểm cân bằng cung - cầu tối ưu.", "DapAn": "S-Đ-Đ-S"}, {"Loai": "TF", "CauHoi": "Do sự bùng nổ của trí tuệ nhân tạo (AI) và chuyển đổi số, thị trường việc làm tại Việt Nam ghi nhận nhu cầu tuyển dụng nhân sự lập trình AI tăng 150%, đi kèm mức lương chào mời lên tới 40 - 50 triệu đồng/tháng. Trước tín hiệu mạnh mẽ này, hàng ngàn sinh viên ngành công nghệ thông tin đã đăng ký học thêm các chứng chỉ AI, đồng thời các trường Đại học lập tức điều chỉnh chỉ tiêu, mở thêm ngành đào tạo AI cho năm học mới.", "A": "Nhu cầu tuyển dụng nhân sự AI gia tăng phản ánh sự thay đổi về cầu lao động trên thị trường lao động.", "B": "Thị trường lao động thay đổi trước làm phát sinh ngành đào tạo AI, sau đó mới hình thành thị trường việc làm cho kỹ sư AI.", "C": "Việc các trường đại học mở rộng chỉ tiêu đào tạo là phản ứng thích ứng của nguồn cung lao động trước tín hiệu từ thị trường việc làm.", "D": "Mức lương chào mời 50 triệu/tháng là do Nhà nước quy định nhằm ưu tiên phát triển ngành công nghệ mũi nhọn.", "DapAn": "Đ-S-Đ-S"}];
+  let questions = [];
+  let timerInterval;
+  let isSubmitted = false;
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function startQuiz() {
+    const shouldShuffle = document.getElementById('shuffle-q').checked;
+    const mcqs = rawQuestions.filter(q => q.Loai === 'MCQ');
+    const tfs = rawQuestions.filter(q => q.Loai === 'TF');
+    questions = [
+      ...(shouldShuffle ? shuffleArray(mcqs) : mcqs),
+      ...(shouldShuffle ? shuffleArray(tfs) : tfs)
+    ];
+
+    document.getElementById('start-box').style.display = 'none';
+    document.getElementById('quiz-box').style.display = 'grid';
+
+    const container = document.getElementById('questions-container');
+    const navGrid = document.getElementById('nav-grid');
+    let html = '';
+    let navHtml = '';
+
+    html += `<div class="section-banner"><h2>PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (81 CÂU)</h2></div>`;
+    let mcqIdx = 0;
+    questions.forEach((q, i) => {
+      if (q.Loai === 'MCQ') {
+        mcqIdx++;
+        navHtml += `<button class="nav-btn" id="nav-${i}" onclick="scrollToQ(${i})">${mcqIdx}</button>`;
+        html += `
+          <div class="question-card" id="q-${i}">
+            <div class="q-header">
+              <span class="q-num">Câu ${mcqIdx}</span>
+              <p class="q-text">${q.CauHoi}</p>
+            </div>
+            <div class="options-list">
+              ${['A', 'B', 'C', 'D'].map(opt => q[opt] ? `
+                <label class="option-item" id="lbl-${i}-${opt}">
+                  <input type="radio" name="q${i}" value="${opt}" onchange="updateProgress()">
+                  <span><b>${opt}.</b> ${q[opt]}</span>
+                </label>
+              ` : '').join('')}
+            </div>
+          </div>`;
+      }
+    });
+
+    html += `<div class="section-banner" style="border-left-color: #0ea5e9;"><h2>PHẦN II. TRẮC NGHIỆM ĐÚNG – SAI (7 CÂU)</h2></div>`;
+    let tfIdx = 0;
+    questions.forEach((q, i) => {
+      if (q.Loai === 'TF') {
+        tfIdx++;
+        navHtml += `<button class="nav-btn" id="nav-${i}" onclick="scrollToQ(${i})">II.${tfIdx}</button>`;
+        html += `
+          <div class="question-card" id="q-${i}">
+            <div class="q-header">
+              <span class="q-num" style="background:#0ea5e9;">Câu ${tfIdx}</span>
+              <p class="q-text">${q.CauHoi}</p>
+            </div>
+            <table class="tf-table">
+              <thead>
+                <tr>
+                  <th style="text-align:left;">Mệnh đề đánh giá</th>
+                  <th>Đúng</th>
+                  <th>Sai</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${['A', 'B', 'C', 'D'].map((opt, idx) => q[opt] ? `
+                  <tr id="row-${i}-${opt}">
+                    <td><b>${String.fromCharCode(97 + idx)})</b> ${q[opt]}</td>
+                    <td class="center"><input type="radio" name="q${i}_${opt}" value="Đ" onchange="updateProgress()"></td>
+                    <td class="center"><input type="radio" name="q${i}_${opt}" value="S" onchange="updateProgress()"></td>
+                  </tr>
+                ` : '').join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+    });
+
+    container.innerHTML = html;
+    navGrid.innerHTML = navHtml;
+    updateProgress();
+
+    let time = parseInt(document.getElementById('minutes').value || 45) * 60;
+    timerInterval = setInterval(() => {
+      let m = Math.floor(time / 60);
+      let s = time % 60;
+      document.getElementById('timer').innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+      if (time <= 0) submitQuiz();
+      time--;
+    }, 1000);
+  }
+
+  function scrollToQ(index) {
+    document.getElementById(`q-${index}`).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function updateProgress() {
+    if (isSubmitted) return;
+    let answeredCount = 0;
+    questions.forEach((q, i) => {
+      const navBtn = document.getElementById(`nav-${i}`);
+      let isDone = false;
+      if (q.Loai === 'MCQ') {
+        isDone = !!document.querySelector(`input[name="q${i}"]:checked`);
+      } else {
+        const count = ['A', 'B', 'C', 'D'].filter(opt => !!document.querySelector(`input[name="q${i}_${opt}"]:checked`)).length;
+        isDone = (count === 4);
+      }
+      if (isDone) {
+        answeredCount++;
+        navBtn.classList.add('answered');
+      } else {
+        navBtn.classList.remove('answered');
+      }
+    });
+    document.getElementById('progress-text').innerText = `${answeredCount}/${questions.length} câu`;
+    document.getElementById('progress-fill').style.width = `${(answeredCount / questions.length) * 100}%`;
+  }
+
+  function submitQuiz() {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    clearInterval(timerInterval);
+    document.getElementById('submit-btn').style.display = 'none';
+    document.getElementById('retry-btn').style.display = 'block';
+
+    let mcqCorrect = 0, mcqTotal = 0;
+    let tfItemCorrect = 0, tfItemTotal = 0;
+
+    questions.forEach((q, i) => {
+      const navBtn = document.getElementById(`nav-${i}`);
+      navBtn.classList.remove('answered');
+
+      if (q.Loai === 'MCQ') {
+        mcqTotal++;
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        const ans = String(q.DapAn).trim().toUpperCase();
+        const correctLabel = document.getElementById(`lbl-${i}-${ans}`);
+        if (correctLabel) correctLabel.classList.add('correct');
+
+        if (selected && selected.value === ans) {
+          mcqCorrect++;
+          navBtn.classList.add('nav-correct');
+        } else {
+          navBtn.classList.add('nav-wrong');
+          if (selected) document.getElementById(`lbl-${i}-${selected.value}`).classList.add('wrong');
+        }
+      } else if (q.Loai === 'TF') {
+        const rawAns = String(q.DapAn).trim().toUpperCase().replace(/[^ĐS]/g, '');
+        let qCorrectAll = true;
+        ['A', 'B', 'C', 'D'].forEach((opt, idx) => {
+          if (!q[opt]) return;
+          tfItemTotal++;
+          const expected = rawAns[idx];
+          const selected = document.querySelector(`input[name="q${i}_${opt}"]:checked`);
+          const row = document.getElementById(`row-${i}-${opt}`);
+          if (selected && selected.value === expected) {
+            tfItemCorrect++;
+            row.classList.add('correct');
+          } else {
+            qCorrectAll = false;
+            row.classList.add('wrong');
+            row.cells[0].innerHTML += ` <span style="font-weight:700; color:#15803d;">[Đáp án: ${expected === 'Đ' ? 'Đúng' : 'Sai'}]</span>`;
+          }
+        });
+        navBtn.classList.add(qCorrectAll ? 'nav-correct' : 'nav-wrong');
+      }
+    });
+
+    const totalItems = mcqTotal + tfItemTotal;
+    const totalCorrect = mcqCorrect + tfItemCorrect;
+    const score10 = ((totalCorrect / totalItems) * 10).toFixed(2);
+
+    const resBox = document.getElementById('result');
+    resBox.style.display = 'block';
+    resBox.innerHTML = `
+      <div style="font-size:14px; text-transform:uppercase; letter-spacing:1px; color:#93c5fd; font-weight:700;">Kết Quả Hoàn Thành Bài Thi</div>
+      <div class="score-circle">${score10} / 10 điểm</div>
+      <p style="margin:6px 0; font-size:15px;">Phần I (Nhiều lựa chọn): <b>${mcqCorrect}/${mcqTotal} câu</b> &nbsp;|&nbsp; Phần II (Đúng – Sai): <b>${tfItemCorrect}/${tfItemTotal} ý</b></p>
+    `;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
